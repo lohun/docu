@@ -1,11 +1,24 @@
 # AGENTS.md
 
+> **Historical agent guidance — status updated 2026-11-04.**
+> The project is implemented; this file is **not** the current source of truth. It records the original design intent and still contains stale assumptions (scheduler process, multiple API workers, `oasdiff`, invite flow, dependency list). Read the code in `app/` and `tests/`, and the maintained documentation under [`docs/`](docs/README.md), before making changes. Known divergences are listed in [Known limitations](docs/known-limitations.md).
+
+Key divergences from the guidance below:
+- Pipeline runs execute **inline** in `POST .../run-now`; there is no scheduler process.
+- The API accepts only `openapi` and `scrape`; `webapp` is implemented but not selectable.
+- The OpenAPI diff is a custom recursive JSON walker labeled `oasdiff`, not the `oasdiff` tool.
+- `/health` always returns 503; `scripts/db_heartbeat.sh` is the working probe.
+- Invitations cannot be completed; admins can promote themselves to owner and remove the sole owner.
+- The source lock, LLM queue, and rate limiter are process-local; run exactly one Uvicorn worker.
+- Retention is not scheduled.
+
 ## Project status
-- Design-only phase — no implementation exists. `design_spec.md` (repo root) is the authoritative design contract. Read it fully before writing backend code.
-- Backend scope: FastAPI API, APScheduler scheduler process, diff engine, NVIDIA LLM client, Python Playwright worker. React frontend is out of scope.
-- Deps: `requirements.txt` (currently only `fastapi`). Use `venv/` in repo root, not system Python.
-- DB provider: **Supabase managed Postgres** (see `design_spec.md` §6.2). Connect via the Supavisor pooler (session mode, port 6543) with `DOCVERSION_DATABASE_SSLMODE=require`; `app/db_urls.py` derives the sync psycopg2 URL (scheduler jobstore) from `DOCVERSION_DATABASE_URL` and applies SSL per driver. Free tier has no PITR — nightly `scripts/backup_db.sh` plus `scripts/db_heartbeat.sh` on a timer are required ops.
-- Bare-metal deployment: no Docker/Kubernetes. Assume systemd units, Nginx reverse proxy, Playwright browser binaries on the host. Postgres itself is hosted (Supabase), not a local service.
+- Implemented FastAPI backend with tests; see [`docs/reference/feature-status.md`](docs/reference/feature-status.md).
+- Backend scope: FastAPI API, source adapters, diff engines, NVIDIA LLM client, Playwright scraper. There is **no scheduler entrypoint** and no React frontend in this repository.
+- Dependencies: `requirements.txt` and `pyproject.toml` both exist and diverge. Use a Python 3.13 `venv/` in the repo root, not system Python.
+- DB provider: **Supabase managed Postgres** is the deployment target. `app/db_urls.py` derives the sync psycopg2 URL from `DOCVERSION_DATABASE_URL` and applies `DOCVERSION_DATABASE_SSLMODE`.
+- Deployment: bare metal, one Uvicorn worker, systemd, Nginx, Playwright binaries. Docker/Kubernetes are not used. The pipeline lock and rate limiter are process-local, so multiple workers are unsafe.
+- Operations: `/health` is currently broken; use `scripts/db_heartbeat.sh`. Backups are not scheduled automatically.
 
 ## Tenancy (non-negotiable)
 - Org is the top-level tenant boundary; per-org roles `owner|admin|member|viewer`.

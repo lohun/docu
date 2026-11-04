@@ -1,7 +1,10 @@
 # Supabase (Managed Postgres) Migration — Implementation Record
 
 **Date:** 2026-08-14
-**Status:** Implemented (code + config + ops scripts + docs). Provisioning of live Supabase project(s) is the remaining manual/ops step — requires the account holder to create the project(s) and supply the pooler connection string.
+**Status:** Historical record — not current documentation. Some details below have changed; see [`docs/README.md`](README.md) and [`docs/deployment.md`](deployment.md) for current guidance.
+**Last reviewed:** 2026-11-04
+
+> **Current corrections:** Supabase's session pooler is on port **5432**; port **6543** is the transaction pooler. The current Alembic `env.py` reads `DOCVERSION_DATABASE_URL`, so the old test-failure note no longer applies. `/health` is currently broken; use `scripts/db_heartbeat.sh`. The project now has no scheduler entrypoint, so statements about a running scheduler are historical.
 
 ## 1. Summary
 
@@ -15,7 +18,7 @@ Switched the database provider from self-managed PostgreSQL to **Supabase manage
 | Environments | Supabase in all envs (dev/staging/prod) | Parity; per-env project(s) |
 | Tier | Free (with documented auto-pause risk) | Cost; heartbeat mitigates pause |
 | Data | Greenfield fresh schema | No existing prod data to migrate |
-| Connection | Supavisor pooler, session mode, port 6543 | Session mode preserves SQLAlchemy pooled connections + APScheduler job locks; pooler exposes IPv4 |
+| Connection | Supavisor pooler, session mode, port 5432 | Session mode preserves SQLAlchemy pooled connections + APScheduler job locks; pooler exposes IPv4 |
 | TLS | `DOCVERSION_DATABASE_SSLMODE=require` | asyncpg and psycopg2 both honour `sslmode` from the URL query string |
 | Alembic | Kept original committed `alembic/env.py` + `alembic.ini` behavior | User decision — the committed hardcoded-URL wiring is a deliberate repo choice; not changed here |
 
@@ -60,17 +63,17 @@ New tests all pass: `tests/test_db_urls.py` and `tests/test_db_parity.py` (12 te
 
 ## 5. Provisioning steps remaining (ops, requires Supabase account)
 
-1. Create Supabase project(s): one non-prod (dev+staging+CI integration) and one prod; region near the VM; note the connection string `postgres.<ref>.<region>.pooler.supabase.com:6543`.
+1. Create Supabase project(s): one non-prod (dev+staging+CI integration) and one prod; region near the VM; note the connection string `postgres.<ref>.<region>.pooler.supabase.com:5432`.
 2. Set the DB password in the project; store it in `/etc/docversion/.env`:
    ```
-   DOCVERSION_DATABASE_URL=postgresql+asyncpg://postgres.<ref>.<region>.pooler.supabase.com:6543/postgres
+   DOCVERSION_DATABASE_URL=postgresql+asyncpg://postgres.<ref>.<region>.pooler.supabase.com:5432/postgres
    DOCVERSION_DATABASE_SSLMODE=require
    ```
    (Password must be URL-encoded in the URL.)
 3. If the pooler requires it, whitelist the host IP(s) in the Supabase network settings.
 4. Fresh schema: `alembic upgrade head` against the project (the committed `alembic.ini` URL or an env override must target the Supabase URL).
 5. Install the systemd timers for `scripts/backup_db.sh` (nightly) and `scripts/db_heartbeat.sh` (every few minutes).
-6. Roll out API + scheduler with the env file; verify `/health` reports DB OK and a pipeline run persists.
+6. Roll out API + scheduler with the env file; verify `scripts/db_heartbeat.sh` succeeds and a pipeline run persists.
 
 ## 6. Acceptance criteria
 

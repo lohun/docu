@@ -1,9 +1,11 @@
 # System Specification & Design Document
 ## Automated API/Web Version Tracking & Documentation Update Platform
 
-**Status:** Design only — no implementation in this phase
+**Status:** Historical design — the backend is implemented; this document is **not** the current contract
 **Audience:** Engineering team
-**Last updated:** 2026-08-01
+**Last updated:** 2026-08-01 (design); status header updated 2026-11-04
+
+> **Read this first:** Current behavior is documented in [`docs/`](docs/README.md). This specification records the original intent and diverges from the implementation in several important ways: there is no scheduler entrypoint; pipeline runs execute inline in `run-now`; the API supports only `openapi` and `scrape` sources; OpenAPI diffs use a custom JSON walker, not `oasdiff`; invitations are unusable; `/health` always returns 503; multi-worker deployment is unsafe; and several planned fields and endpoints do not exist. See [Known limitations](docs/known-limitations.md) for the full list.
 
 ---
 
