@@ -36,7 +36,7 @@ Out of scope in the current repository:
 | Migrations | Alembic | Nine revisions in the current chain |
 | Database | PostgreSQL 16/18 or Supabase | JSONB diff payloads, identity primary keys |
 | Scheduling | APScheduler 3 | `AsyncIOScheduler` plus SQLAlchemy job store |
-| Browser scraping | Playwright | Chromium, with HTTP fallback |
+| Browser scraping | Playwright or Selenium | Chromium/Chrome, selected by `DOCVERSION_HEADLESS_BROWSER`, with HTTP fallback |
 | Parsing | BeautifulSoup, PyYAML | HTML normalization and OpenAPI YAML |
 | LLM | OpenAI Python SDK against NVIDIA NIM | JSON object response format |
 | Password hashing | passlib, Argon2 | `argon2` scheme |
@@ -83,7 +83,7 @@ app/
   publish/      section replacement, database publish, git export
   routers/      auth, memberships, sources, docs
   scheduler/    APScheduler wrapper and pipeline orchestration
-  scraper/      Playwright/HTTP worker pool
+  scraper/      Playwright/Selenium/HTTP worker pool
   storage/      snapshot store protocol and backends
   config.py     pydantic-settings configuration
   db.py         engine, sessions, health probe
@@ -189,7 +189,7 @@ All adapters return `AdapterResult(normalized, raw_bytes, excerpt, screenshot)`.
 
 ### Scrape adapter
 
-- Uses `ScraperWorkerPool`, which prefers Playwright Chromium and falls back to `httpx`.
+- Uses `ScraperWorkerPool`, which runs Playwright Chromium by default, can use Selenium Chrome via `DOCVERSION_HEADLESS_BROWSER=selenium`, and falls back to `httpx`.
 - Crawls same-host links breadth-first, up to 25 pages per run.
 - Validates every page URL before fetching.
 - Removes `script`, `style`, `noscript`, `iframe`, `template`, `svg`, and `canvas`.
@@ -197,7 +197,7 @@ All adapters return `AdapterResult(normalized, raw_bytes, excerpt, screenshot)`.
 - Optionally scopes content to `css_scope_selector`.
 - Removes `data-*`, `ng-*`, `aria-atomic`, and `aria-live` attributes.
 - Normalizes ISO timestamps to `<timestamp>`.
-- Captures a full-page screenshot of the first page when Playwright is active.
+- Captures a full-page screenshot of the first page when Playwright or Selenium is active.
 - Joins multiple pages with `--- Page: <url> ---` headers.
 
 ### Webapp adapter

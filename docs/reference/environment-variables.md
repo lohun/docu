@@ -92,6 +92,13 @@ The backend does not serve those pages.
 
 Production validation rejects `storage_backend=cloudinary` without `DOCVERSION_CLOUDINARY_URL`.
 
+## Scraping
+
+| Variable | Default | Required in production | Notes |
+|---|---|---|---|
+| `DOCVERSION_HEADLESS_BROWSER` | `playwright` | no | Browser engine for `scrape` sources: `playwright` or `selenium`. Selenium uses headless Chrome and captures full-page screenshots via CDP. Both engines fall back to `httpx` when the browser is unavailable. |
+| `DOCVERSION_SCRAPE_TIMEOUT_SECONDS` | `30` | no | **Defined but not wired.** The scraper uses a hardcoded 30-second timeout |
+
 ## LLM
 
 | Variable | Default | Required in production | Notes |
@@ -103,7 +110,6 @@ Production validation rejects `storage_backend=cloudinary` without `DOCVERSION_C
 | `DOCVERSION_NVIDIA_MODEL` | `meta/llama-3.3-70b-instruct` | no | Model identifier |
 | `DOCVERSION_LLM_CALL_TIMEOUT_SECONDS` | `300` | no | OpenAI SDK timeout. `.env.example` sets `60` |
 | `DOCVERSION_LLM_RATE_PER_MINUTE` | `10` | no | **Defined but not wired.** The queue always uses 10 |
-| `DOCVERSION_SCRAPE_TIMEOUT_SECONDS` | `30` | no | **Defined but not wired.** Adapters use hardcoded timeouts |
 
 If both key forms are set, the encrypted value is tried first. A decryption failure raises `KeyStoreError` and aborts the run.
 

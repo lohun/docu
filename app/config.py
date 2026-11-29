@@ -58,6 +58,7 @@ class Settings(BaseSettings):
     llm_call_timeout_seconds: int = 300
     llm_rate_per_minute: int = 10
     scrape_timeout_seconds: int = 30
+    headless_browser: str = "playwright"
     DOCVERSION_ENV_FILE: str = ".env"
     DOCVERSION_APP_NAME: str = "docversion"
     DOCVERSION_ENVIRONMENT: str = "development"

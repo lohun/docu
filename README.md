@@ -34,7 +34,7 @@ See [`docs/known-limitations.md`](docs/known-limitations.md) for details, sympto
 - Python 3.13
 - PostgreSQL 16 or 18 for local development, or a Supabase project for production
 - Nginx and certbot for production TLS
-- Playwright Chromium for JavaScript-rendered pages (optional at runtime; the scraper falls back to HTTP)
+- Playwright Chromium or Selenium Chrome for JavaScript-rendered pages (optional at runtime; the scraper falls back to HTTP)
 
 ## Quickstart (local, with PostgreSQL)
 
@@ -85,7 +85,7 @@ app/
   publish/       database publish, section replacement, git mirror
   routers/       auth, memberships, sources, documents
   scheduler/     APScheduler wrapper and the pipeline
-  scraper/       Playwright/HTTP scraping worker pool
+  scraper/       Playwright/Selenium/HTTP scraping worker pool
   storage/       local-disk and Cloudinary snapshot stores
 alembic/         migrations
 docs/            documentation

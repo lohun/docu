@@ -208,7 +208,7 @@ The adapter fetches JSON or YAML, canonicalizes it to compact JSON, hashes it, a
 
 ### `scrape`
 
-The adapter crawls same-host pages (up to 25), normalizes content, optionally scopes to a CSS selector, and captures a screenshot when Playwright is available.
+The adapter crawls same-host pages (up to 25), normalizes content, optionally scopes to a CSS selector, and captures a screenshot when Playwright or Selenium is available. Select the engine with `DOCVERSION_HEADLESS_BROWSER` (`playwright` by default, or `selenium`).
 
 The `webapp` adapter exists in code but is rejected by the `type` literal (`422`).
 

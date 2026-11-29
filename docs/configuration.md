@@ -184,13 +184,24 @@ Do not switch backends without migrating existing blobs; old references will not
 
 The queue is process-local with concurrency 1. Running multiple API workers multiplies both concurrency and rate limits.
 
-## 9. Logging and debug
+## 9. Browser scraping
+
+`DOCVERSION_HEADLESS_BROWSER` selects the headless engine for `scrape` sources:
+
+| Value | Behavior |
+|---|---|
+| `playwright` (default) | Chromium via Playwright; full-page screenshots |
+| `selenium` | Headless Chrome via Selenium; full-page screenshots via CDP |
+
+Both engines crawl internal links, honor `css_scope_selector`, and fall back to `httpx` if the browser engine cannot start or raises. Selenium requires Chrome and a matching driver; Selenium Manager resolves the driver automatically. Unknown values fall back to Playwright.
+
+## 10. Logging and debug
 
 - `DOCVERSION_LOG_LEVEL` sets the root logger level.
 - `DOCVERSION_DEBUG=true` enables SQLAlchemy SQL echo and includes exception detail in 500 responses. Do not enable it in production: SQL echo can include parameter values.
 - A logging filter redacts `nvapi-*` keys, `Bearer` tokens, and password-like fields. It is a pattern filter, not a guarantee. Avoid logging request bodies or database URLs.
 
-## 10. Changing configuration safely
+## 11. Changing configuration safely
 
 1. Edit the env file as the deployment user.
 2. Validate that the service still starts in a staging environment.

@@ -51,7 +51,7 @@ Status definitions:
 |---|---|---|
 | List/create/get/update/delete sources | Available | |
 | OpenAPI source | Available | JSON and YAML |
-| Web page source | Available | Playwright or HTTP fallback |
+| Web page source | Available | Playwright or Selenium, with HTTP fallback |
 | Webapp adapter | Partial | Exists in code, not accepted by the API |
 | CSS scope selector | Available | Scrape sources only |
 | SSRF protection | Partial | Redirect targets are not revalidated |
