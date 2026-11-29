@@ -42,6 +42,8 @@ Optional Playwright:
 python -m playwright install chromium
 ```
 
+Optional Selenium: install Chrome, then set `DOCVERSION_HEADLESS_BROWSER=selenium`. Selenium Manager resolves the matching driver automatically.
+
 ## 3. Create a local database
 
 ```bash

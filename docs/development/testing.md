@@ -87,7 +87,7 @@ Use only a disposable, dedicated test database. Never point this at development 
 | Tenancy and memberships | `test_membership_service.py`, `test_membership_api.py` |
 | Sources and run-now | `test_sources_api.py`, `test_run_now_api.py` |
 | Pipeline and diffs | `test_pipeline_phase0.py`, `test_pipeline_integration.py`, `test_e2e_pipeline.py`, `test_retention_job.py` |
-| Adapters and scraper | `test_openapi_adapter.py`, `test_webapp_adapter.py`, `test_scrape_adapter.py`, `test_worker_pool_recursion.py`, `test_playwright_pool.py` |
+| Adapters and scraper | `test_openapi_adapter.py`, `test_webapp_adapter.py`, `test_scrape_adapter.py`, `test_worker_pool_recursion.py`, `test_playwright_pool.py`, `test_selenium_pool.py` |
 | LLM and quota | `test_llm_client.py`, `test_llm_queue.py`, `test_quota_enforcement.py` |
 | Storage and publishing | `test_cloudinary_store.py`, `test_db_publish.py`, `test_git_export.py` |
 | Migrations | `test_alembic_roundtrip.py` |

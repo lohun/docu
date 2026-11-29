@@ -11,7 +11,7 @@ This page takes a clean Linux machine to a running local API, a verified user, a
 - PostgreSQL 16 or 18, with `postgres`, `initdb`, `pg_ctl`, `createdb`, `psql`, and `pg_dump` available
 - `git`
 - A C compiler and Python headers if your platform does not provide wheels for `asyncpg` or `psycopg2-binary`
-- Optional: Playwright Chromium for JavaScript-heavy pages
+- Optional: Playwright Chromium or Selenium Chrome for JavaScript-heavy pages
 
 Check Python:
 
@@ -59,7 +59,9 @@ On a minimal server you may also need the OS libraries:
 sudo python -m playwright install-deps chromium
 ```
 
-Without Playwright, web-page sources fall back to plain HTTP fetching. Pages that require JavaScript execution will not render correctly.
+To use Selenium instead, install Chrome and set `DOCVERSION_HEADLESS_BROWSER=selenium`; Selenium Manager resolves the matching driver automatically.
+
+Without a browser engine, web-page sources fall back to plain HTTP fetching. Pages that require JavaScript execution will not render correctly.
 
 ## 4. Configure the environment
 

@@ -59,16 +59,16 @@ Use the URL of the raw specification, not an HTML documentation page.
 
 The adapter:
 
-- Prefers Playwright Chromium, falling back to `httpx` when Playwright is unavailable.
+- Uses Playwright Chromium by default, or Selenium Chrome when `DOCVERSION_HEADLESS_BROWSER=selenium`, falling back to `httpx` when the browser is unavailable.
 - Crawls same-host links breadth-first, up to 25 pages.
 - Revalidates each discovered page URL against the SSRF rules.
 - Applies `css_scope_selector` when provided.
 - Removes scripts, styles, iframes, SVG, canvas, templates, ad/analytics/cookie/banner/promo/tracking/sponsored elements.
 - Removes volatile attributes such as `data-*`, `ng-*`, `aria-atomic`, and `aria-live`.
 - Normalizes ISO timestamps.
-- Captures a screenshot of the first page when Playwright is active.
+- Captures a full-page screenshot of the first page when Playwright or Selenium is active.
 
-Without Chromium, JavaScript-rendered content is missing and may produce false "no change" results.
+Without Chromium or Chrome, JavaScript-rendered content is missing and may produce false "no change" results.
 
 ## 4. List and get sources
 
